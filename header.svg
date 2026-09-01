@@ -1,53 +1,364 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350" width="100%" height="100%">
-  <rect width="100%" height="100%" fill="#E5FF00" />
-  
-  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#000" stroke-width="1" stroke-opacity="0.15"/>
-  </pattern>
-  <rect width="100%" height="100%" fill="url(#grid)" />
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 1280 1080"
+  width="100%"
+  height="100%"
+  role="img"
+  aria-labelledby="title desc"
+>
+  <title id="title">Símbolo Z preto e branco</title>
+  <desc id="desc">
+    Um símbolo tridimensional composto por uma letra Z branca,
+    um aro preto circular e uma base preta sobre fundo cinza-claro.
+  </desc>
 
-  <g transform="translate(-50, 50) rotate(-4)">
-    <rect width="900" height="45" fill="#FF00FF" stroke="#000" stroke-width="5" />
-    <text x="450" y="32" font-family="Courier New, monospace" font-size="22" font-weight="900" fill="#000" text-anchor="middle" letter-spacing="6">
-      CAOS CONTROLADO // ALTA PERFORMANCE // CAOS CONTROLADO
-    </text>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eeeeee" />
+      <stop offset="100%" stop-color="#c8c8c8" />
+    </linearGradient>
+
+    <linearGradient id="ring" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#4b4b4b" />
+      <stop offset="35%" stop-color="#1e1e1e" />
+      <stop offset="100%" stop-color="#080808" />
+    </linearGradient>
+
+    <linearGradient id="whiteFace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="55%" stop-color="#ececec" />
+      <stop offset="100%" stop-color="#c9c9c9" />
+    </linearGradient>
+
+    <linearGradient id="whiteSide" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#bdbdbd" />
+      <stop offset="100%" stop-color="#757575" />
+    </linearGradient>
+
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#393939" />
+      <stop offset="100%" stop-color="#080808" />
+    </linearGradient>
+
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow
+        dx="0"
+        dy="25"
+        stdDeviation="20"
+        flood-color="#000000"
+        flood-opacity="0.42"
+      />
+    </filter>
+
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow
+        dx="0"
+        dy="12"
+        stdDeviation="10"
+        flood-color="#000000"
+        flood-opacity="0.32"
+      />
+    </filter>
+
+    <filter id="texture">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.7"
+        numOctaves="3"
+        seed="7"
+        result="noise"
+      />
+      <feColorMatrix
+        in="noise"
+        type="saturate"
+        values="0"
+        result="grayNoise"
+      />
+      <feComponentTransfer in="grayNoise" result="subtleNoise">
+        <feFuncA type="table" tableValues="0 0.12" />
+      </feComponentTransfer>
+      <feBlend in="SourceGraphic" in2="subtleNoise" mode="multiply" />
+    </filter>
+
+    <clipPath id="ringClip">
+      <path
+        fill-rule="evenodd"
+        d="
+          M 640 136
+          A 394 394 0 1 1 246 530
+          A 394 394 0 0 1 640 136
+          Z
+
+          M 640 220
+          A 310 310 0 1 0 950 530
+          A 310 310 0 0 0 640 220
+          Z
+        "
+      />
+    </clipPath>
+  </defs>
+
+  <!-- Fundo -->
+  <rect width="1280" height="1080" fill="url(#background)" />
+
+  <!-- Linhas discretas do piso -->
+  <path
+    d="M 0 722 L 1280 470"
+    stroke="#9d9d9d"
+    stroke-width="4"
+    opacity="0.72"
+  />
+  <path
+    d="M 0 726 L 1280 474"
+    stroke="#f2f2f2"
+    stroke-width="2"
+    opacity="0.7"
+  />
+
+  <!-- Sombra geral -->
+  <ellipse
+    cx="643"
+    cy="920"
+    rx="410"
+    ry="85"
+    fill="#000000"
+    opacity="0.22"
+    filter="url(#softShadow)"
+  />
+
+  <!-- Aro externo: sombra / profundidade -->
+  <g filter="url(#shadow)">
+    <path
+      d="
+        M 640 145
+        A 390 390 0 1 1 250 535
+        A 390 390 0 0 1 640 145
+        Z
+
+        M 640 234
+        A 301 301 0 1 0 941 535
+        A 301 301 0 0 0 640 234
+        Z
+      "
+      fill="#050505"
+      transform="translate(0 26)"
+      fill-rule="evenodd"
+    />
+
+    <!-- Aro principal -->
+    <path
+      d="
+        M 640 134
+        A 394 394 0 1 1 246 528
+        A 394 394 0 0 1 640 134
+        Z
+
+        M 640 218
+        A 310 310 0 1 0 950 528
+        A 310 310 0 0 0 640 218
+        Z
+      "
+      fill="url(#ring)"
+      stroke="#111111"
+      stroke-width="9"
+      fill-rule="evenodd"
+      filter="url(#texture)"
+    />
+
+    <!-- Brilho interno no aro -->
+    <path
+      d="
+        M 332 533
+        A 308 308 0 0 1 844 303
+      "
+      fill="none"
+      stroke="#626262"
+      stroke-width="12"
+      opacity="0.34"
+      stroke-linecap="round"
+    />
+
+    <!-- Cortes inferiores do aro -->
+    <path
+      d="M 244 693 L 294 751 L 294 818 L 254 782 L 230 730 Z"
+      fill="#121212"
+      stroke="#050505"
+      stroke-width="7"
+    />
+    <path
+      d="M 986 696 L 1033 744 L 1033 793 L 996 807 L 967 761 Z"
+      fill="#121212"
+      stroke="#050505"
+      stroke-width="7"
+    />
   </g>
 
-  <g transform="translate(50, 110)">
-    <rect x="12" y="12" width="700" height="140" fill="#000" />
-    <rect x="0" y="0" width="700" height="140" fill="#FFF" stroke="#000" stroke-width="6" />
-    
-    <text x="350" y="60" font-family="Arial Black, Impact, sans-serif" font-size="45" font-weight="900" fill="#000" text-anchor="middle" letter-spacing="-1">
-      VINICIUS PONTUAL
-    </text>
-    <text x="350" y="90" font-family="Courier New, monospace" font-size="18" font-weight="bold" fill="#FF3300" text-anchor="middle">
-      &gt; RUST_ARCHITECT &amp; FOUNDER @ ZANVEXIS
-    </text>
-    
-    <g transform="translate(130, 110)">
-      <rect x="0" y="0" width="120" height="30" fill="#00FFFF" stroke="#000" stroke-width="3"/>
-      <text x="60" y="20" font-family="Arial Black, sans-serif" font-size="12" fill="#000" text-anchor="middle">WEB3 DEFI</text>
-    </g>
-    <g transform="translate(290, 110)">
-      <rect x="0" y="0" width="120" height="30" fill="#FF00FF" stroke="#000" stroke-width="3"/>
-      <text x="60" y="20" font-family="Arial Black, sans-serif" font-size="12" fill="#000" text-anchor="middle">NEXT.JS 14</text>
-    </g>
-    <g transform="translate(450, 110)">
-      <rect x="0" y="0" width="120" height="30" fill="#CCFF00" stroke="#000" stroke-width="3"/>
-      <text x="60" y="20" font-family="Arial Black, sans-serif" font-size="12" fill="#000" text-anchor="middle">SMART CONTRACTS</text>
-    </g>
+  <!-- Barra superior preta atrás do Z -->
+  <g filter="url(#softShadow)">
+    <path
+      d="
+        M 335 353
+        H 810
+        L 862 404
+        H 389
+        Z
+      "
+      fill="#050505"
+    />
   </g>
 
-  <g transform="translate(700, 50)">
-    <circle cx="0" cy="0" r="25" fill="#00FFFF" stroke="#000" stroke-width="5" />
-    <path d="M-12,-12 L12,12 M12,-12 L-12,12" stroke="#000" stroke-width="5" />
+  <!-- Letra Z, profundidade lateral -->
+  <g filter="url(#softShadow)">
+    <path
+      d="
+        M 326 374
+        H 752
+        L 610 532
+        L 420 750
+        H 889
+        V 815
+        H 352
+        L 565 566
+        L 716 420
+        H 326
+        Z
+      "
+      fill="url(#whiteSide)"
+      stroke="#777777"
+      stroke-width="6"
+      transform="translate(0 30)"
+    />
+
+    <!-- Face principal da letra Z -->
+    <path
+      d="
+        M 326 354
+        H 752
+        L 610 512
+        L 420 730
+        H 889
+        V 790
+        H 352
+        L 565 546
+        L 716 400
+        H 326
+        Z
+      "
+      fill="url(#whiteFace)"
+      stroke="#dedede"
+      stroke-width="7"
+      stroke-linejoin="round"
+    />
+
+    <!-- Sombra inferior da letra Z -->
+    <path
+      d="
+        M 420 730
+        H 889
+        V 790
+        H 352
+        Z
+      "
+      fill="#cacaca"
+      opacity="0.65"
+    />
+
+    <!-- Destaque superior do Z -->
+    <path
+      d="M 348 375 H 704"
+      stroke="#ffffff"
+      stroke-width="10"
+      stroke-linecap="round"
+      opacity="0.8"
+    />
   </g>
-  
-  <g transform="translate(50, 275)">
-    <rect x="8" y="8" width="700" height="50" fill="#000" />
-    <rect x="0" y="0" width="700" height="50" fill="#FF3300" stroke="#000" stroke-width="5" />
-    <text x="350" y="33" font-family="Arial Black, sans-serif" font-size="20" font-weight="900" fill="#FFF" text-anchor="middle" letter-spacing="2">
-      BUILDING THE ZANVEXIS AI ECOSYSTEM
-    </text>
+
+  <!-- Esfera central -->
+  <g filter="url(#softShadow)">
+    <circle cx="545" cy="561" r="49" fill="#080808" />
+    <circle cx="536" cy="549" r="38" fill="url(#ring)" />
+    <ellipse
+      cx="524"
+      cy="532"
+      rx="14"
+      ry="10"
+      fill="#7a7a7a"
+      opacity="0.34"
+    />
+  </g>
+
+  <!-- Base preta -->
+  <g filter="url(#shadow)">
+    <path
+      d="
+        M 351 830
+        H 892
+        Q 906 830 912 845
+        L 950 923
+        Q 957 944 938 951
+        H 332
+        Q 311 945 320 923
+        L 338 848
+        Q 341 830 351 830
+        Z
+      "
+      fill="#050505"
+      transform="translate(0 23)"
+    />
+
+    <path
+      d="
+        M 351 813
+        H 892
+        Q 906 813 912 828
+        L 950 906
+        Q 957 927 938 934
+        H 332
+        Q 311 928 320 906
+        L 338 831
+        Q 341 813 351 813
+        Z
+      "
+      fill="url(#base)"
+      stroke="#111111"
+      stroke-width="8"
+      filter="url(#texture)"
+    />
+
+    <!-- Borda iluminada da base -->
+    <path
+      d="M 348 830 H 899"
+      stroke="#646464"
+      stroke-width="5"
+      opacity="0.55"
+      stroke-linecap="round"
+    />
+  </g>
+
+  <!-- Pequena peça direita -->
+  <g filter="url(#softShadow)">
+    <path
+      d="
+        M 875 782
+        H 945
+        Q 959 782 961 797
+        L 963 808
+        Q 961 824 946 825
+        H 883
+        Q 865 824 863 807
+        Q 863 787 875 782
+        Z
+      "
+      fill="#0b0b0b"
+      stroke="#3d3d3d"
+      stroke-width="6"
+    />
+    <path
+      d="M 884 793 H 940"
+      stroke="#727272"
+      stroke-width="4"
+      opacity="0.45"
+      stroke-linecap="round"
+    />
   </g>
 </svg>
