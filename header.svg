@@ -6,69 +6,64 @@
   role="img"
   aria-labelledby="title desc"
 >
-  <title id="title">Vinicius Pontual — Rust, C++, TypeScript, Next.js, Solana, Bitcoin e Ethereum</title>
+  <title id="title">Vinicius Pontual — Stack orbitando o símbolo Z</title>
   <desc id="desc">
-    Logotipo Z animado com tecnologias e criptomoedas orbitando ao redor.
+    Símbolo Z em três dimensões no centro, com Rust, C++, TypeScript,
+    Next.js, Solana, Bitcoin e Ethereum orbitando ao seu redor.
   </desc>
 
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#f4f4f4" />
-      <stop offset="100%" stop-color="#c9c9c9" />
-    </linearGradient>
-
-    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#515151" />
-      <stop offset="42%" stop-color="#171717" />
-      <stop offset="100%" stop-color="#050505" />
+      <stop offset="0%" stop-color="#f7f7f7" />
+      <stop offset="100%" stop-color="#c8c8c8" />
     </linearGradient>
 
     <linearGradient id="z-face" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#ffffff" />
       <stop offset="55%" stop-color="#eeeeee" />
-      <stop offset="100%" stop-color="#c7c7c7" />
+      <stop offset="100%" stop-color="#c5c5c5" />
     </linearGradient>
 
     <linearGradient id="z-depth" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#c4c4c4" />
-      <stop offset="100%" stop-color="#707070" />
+      <stop offset="0%" stop-color="#bdbdbd" />
+      <stop offset="100%" stop-color="#676767" />
     </linearGradient>
 
     <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#3e3e3e" />
+      <stop offset="0%" stop-color="#424242" />
       <stop offset="100%" stop-color="#050505" />
     </linearGradient>
 
     <radialGradient id="orb" cx="34%" cy="28%" r="72%">
-      <stop offset="0%" stop-color="#a0a0a0" />
-      <stop offset="18%" stop-color="#3e3e3e" />
-      <stop offset="55%" stop-color="#111111" />
-      <stop offset="100%" stop-color="#010101" />
+      <stop offset="0%" stop-color="#969696" />
+      <stop offset="20%" stop-color="#3e3e3e" />
+      <stop offset="58%" stop-color="#111111" />
+      <stop offset="100%" stop-color="#000000" />
     </radialGradient>
 
-    <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%">
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
       <feDropShadow
         dx="0"
-        dy="20"
-        stdDeviation="16"
-        flood-color="#000"
+        dy="18"
+        stdDeviation="14"
+        flood-color="#000000"
         flood-opacity="0.40"
       />
     </filter>
 
-    <filter id="soft-shadow" x="-40%" y="-40%" width="180%" height="180%">
+    <filter id="soft-shadow" x="-50%" y="-50%" width="200%" height="200%">
       <feDropShadow
         dx="0"
-        dy="9"
+        dy="8"
         stdDeviation="7"
-        flood-color="#000"
-        flood-opacity="0.35"
+        flood-color="#000000"
+        flood-opacity="0.30"
       />
     </filter>
 
     <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
       <feGaussianBlur stdDeviation="7" result="blur" />
-      <feFlood flood-color="#ffffff" flood-opacity="0.55" result="light" />
+      <feFlood flood-color="#ffffff" flood-opacity="0.50" result="light" />
       <feComposite in="light" in2="blur" operator="in" result="glow" />
       <feMerge>
         <feMergeNode in="glow" />
@@ -79,34 +74,29 @@
     <style>
       <![CDATA[
         .scene {
-          animation: enter 1.1s cubic-bezier(.16, 1, .3, 1) both;
+          animation: sceneEnter 1s cubic-bezier(.16, 1, .3, 1) both;
         }
 
         .orbit {
-          transform-origin: 640px 500px;
-          animation: orbit 28s linear infinite;
+          transform-origin: 640px 490px;
+          animation: orbit 24s linear infinite;
         }
 
-        .orbit-reverse {
-          transform-origin: 640px 500px;
-          animation: orbitReverse 20s linear infinite;
+        .counter-orbit {
+          transform-origin: 640px 490px;
+          animation: counterOrbit 17s linear infinite;
         }
 
-        .orbit-label {
+        .icon-counter {
           transform-box: fill-box;
           transform-origin: center;
+          animation: iconCounter 24s linear infinite;
         }
 
-        .float {
+        .icon-counter-fast {
           transform-box: fill-box;
           transform-origin: center;
-          animation: float 2.6s ease-in-out infinite;
-        }
-
-        .orb-pulse {
-          transform-box: fill-box;
-          transform-origin: center;
-          animation: pulse 2.6s ease-in-out infinite;
+          animation: iconCounterFast 17s linear infinite;
         }
 
         .z-pulse {
@@ -115,43 +105,103 @@
           animation: zPulse 3.4s ease-in-out infinite;
         }
 
-        @keyframes enter {
-          from { opacity: 0; transform: translateY(28px); }
-          to { opacity: 1; transform: translateY(0); }
+        .orb-float {
+          transform-box: fill-box;
+          transform-origin: center;
+          animation: orbFloat 2.6s ease-in-out infinite;
+        }
+
+        .orb-glow {
+          transform-box: fill-box;
+          transform-origin: center;
+          animation: orbGlow 2.6s ease-in-out infinite;
+        }
+
+        @keyframes sceneEnter {
+          from {
+            opacity: 0;
+            transform: translateY(34px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
         }
 
         @keyframes orbit {
-          from { transform: rotate(0deg); }
-          to { transform: rotate(360deg); }
+          from {
+            transform: rotate(0deg);
+          }
+          to {
+            transform: rotate(360deg);
+          }
         }
 
-        @keyframes orbitReverse {
-          from { transform: rotate(360deg); }
-          to { transform: rotate(0deg); }
+        @keyframes counterOrbit {
+          from {
+            transform: rotate(360deg);
+          }
+          to {
+            transform: rotate(0deg);
+          }
         }
 
-        @keyframes float {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-12px); }
+        @keyframes iconCounter {
+          from {
+            transform: rotate(0deg);
+          }
+          to {
+            transform: rotate(-360deg);
+          }
         }
 
-        @keyframes pulse {
-          0%, 100% { transform: scale(0.92); opacity: 0.24; }
-          50% { transform: scale(1.22); opacity: 0.78; }
+        @keyframes iconCounterFast {
+          from {
+            transform: rotate(0deg);
+          }
+          to {
+            transform: rotate(360deg);
+          }
         }
 
         @keyframes zPulse {
-          0%, 100% { filter: brightness(1); }
-          50% { filter: brightness(1.14); }
+          0%, 100% {
+            filter: brightness(1);
+          }
+          50% {
+            filter: brightness(1.14);
+          }
+        }
+
+        @keyframes orbFloat {
+          0%, 100% {
+            transform: translateY(0) scale(1);
+          }
+          50% {
+            transform: translateY(-13px) scale(1.05);
+          }
+        }
+
+        @keyframes orbGlow {
+          0%, 100% {
+            transform: scale(0.90);
+            opacity: 0.20;
+          }
+          50% {
+            transform: scale(1.24);
+            opacity: 0.74;
+          }
         }
 
         @media (prefers-reduced-motion: reduce) {
           .scene,
           .orbit,
-          .orbit-reverse,
-          .float,
-          .orb-pulse,
-          .z-pulse {
+          .counter-orbit,
+          .icon-counter,
+          .icon-counter-fast,
+          .z-pulse,
+          .orb-float,
+          .orb-glow {
             animation: none !important;
           }
         }
@@ -162,243 +212,301 @@
   <!-- Fundo -->
   <rect width="1280" height="1080" fill="url(#bg)" />
 
-  <!-- Piso -->
-  <path d="M 0 722 L 1280 470" stroke="#9a9a9a" stroke-width="4" opacity="0.68" />
-  <path d="M 0 727 L 1280 475" stroke="#ffffff" stroke-width="2" opacity="0.6" />
+  <!-- Linhas do piso -->
+  <path
+    d="M 0 722 L 1280 470"
+    stroke="#9a9a9a"
+    stroke-width="4"
+    opacity="0.62"
+  />
+  <path
+    d="M 0 727 L 1280 475"
+    stroke="#ffffff"
+    stroke-width="2"
+    opacity="0.58"
+  />
 
   <g class="scene">
-    <!-- Sombra -->
+    <!-- Sombra do centro -->
     <ellipse
       cx="640"
-      cy="910"
-      rx="424"
-      ry="82"
-      fill="#000"
-      opacity="0.22"
+      cy="895"
+      rx="300"
+      ry="66"
+      fill="#000000"
+      opacity="0.20"
       filter="url(#soft-shadow)"
     />
 
-    <!-- Linha de órbita -->
+    <!-- Linha guia discreta: não é o aro preto -->
     <ellipse
       cx="640"
-      cy="500"
-      rx="460"
-      ry="410"
+      cy="490"
+      rx="445"
+      ry="375"
       fill="none"
-      stroke="#101010"
+      stroke="#111111"
       stroke-width="3"
-      stroke-dasharray="8 16"
-      opacity="0.20"
+      stroke-dasharray="6 18"
+      opacity="0.13"
     />
 
-    <!-- STACK ORBITANDO: camada 1 -->
+    <!-- ÓRBITA 1: Rust, TypeScript, Solana e C++ -->
     <g class="orbit">
-      <!-- RUST: topo -->
-      <g transform="translate(590 52)">
-        <circle cx="50" cy="50" r="46" fill="#161616" stroke="#ffffff" stroke-width="4" />
-        <circle cx="50" cy="50" r="37" fill="#000000" stroke="#7f7f7f" stroke-width="2" />
-        <text
-          x="50"
-          y="58"
-          text-anchor="middle"
-          fill="#ffffff"
-          font-family="Arial Black, Arial, sans-serif"
-          font-size="22"
-        >RUST</text>
-      </g>
-
-      <!-- TYPESCRIPT: direita -->
-      <g transform="translate(1030 410)">
-        <rect x="4" y="4" width="92" height="92" rx="15" fill="#0b0b0b" opacity="0.35" />
-        <rect x="0" y="0" width="92" height="92" rx="15" fill="#3178c6" stroke="#ffffff" stroke-width="4" />
-        <text
-          x="46"
-          y="62"
-          text-anchor="middle"
-          fill="#ffffff"
-          font-family="Arial Black, Arial, sans-serif"
-          font-size="33"
-        >TS</text>
-      </g>
-
-      <!-- SOLANA: inferior direita -->
-      <g transform="translate(900 790)">
-        <circle cx="48" cy="48" r="45" fill="#090909" stroke="#ffffff" stroke-width="4" />
-        <g transform="translate(17 20)">
-          <path d="M10 0 H60 L50 10 H0 Z" fill="#9945ff" />
-          <path d="M0 20 H50 L60 30 H10 Z" fill="#14f195" />
-          <path d="M10 40 H60 L50 50 H0 Z" fill="#00ffa3" />
+      <!-- Rust -->
+      <g transform="translate(590 94)">
+        <g class="icon-counter" filter="url(#shadow)">
+          <circle cx="50" cy="50" r="49" fill="#111111" stroke="#ffffff" stroke-width="4" />
+          <circle cx="50" cy="50" r="39" fill="#000000" stroke="#555555" stroke-width="2" />
+          <text
+            x="50"
+            y="58"
+            text-anchor="middle"
+            fill="#ffffff"
+            font-family="Arial Black, Arial, sans-serif"
+            font-size="20"
+          >RUST</text>
         </g>
       </g>
 
-      <!-- C++: inferior esquerda -->
-      <g transform="translate(260 790)">
-        <circle cx="48" cy="48" r="45" fill="#00599c" stroke="#ffffff" stroke-width="4" />
-        <text
-          x="48"
-          y="58"
-          text-anchor="middle"
-          fill="#ffffff"
-          font-family="Arial Black, Arial, sans-serif"
-          font-size="25"
-        >C++</text>
-      </g>
-    </g>
-
-    <!-- STACK ORBITANDO: camada 2 -->
-    <g class="orbit-reverse">
-      <!-- NEXT.JS: superior esquerda -->
-      <g transform="translate(260 265)">
-        <circle cx="50" cy="50" r="47" fill="#ffffff" stroke="#0b0b0b" stroke-width="5" />
-        <text
-          x="50"
-          y="58"
-          text-anchor="middle"
-          fill="#000000"
-          font-family="Arial Black, Arial, sans-serif"
-          font-size="21"
-        >NEXT</text>
+      <!-- TypeScript -->
+      <g transform="translate(1002 418)">
+        <g class="icon-counter" filter="url(#shadow)">
+          <rect
+            x="0"
+            y="0"
+            width="100"
+            height="100"
+            rx="18"
+            fill="#3178c6"
+            stroke="#ffffff"
+            stroke-width="4"
+          />
+          <text
+            x="50"
+            y="66"
+            text-anchor="middle"
+            fill="#ffffff"
+            font-family="Arial Black, Arial, sans-serif"
+            font-size="35"
+          >TS</text>
+        </g>
       </g>
 
-      <!-- BITCOIN: direita inferior -->
-      <g transform="translate(1000 660)">
-        <circle cx="50" cy="50" r="47" fill="#f7931a" stroke="#ffffff" stroke-width="4" />
-        <text
-          x="50"
-          y="63"
-          text-anchor="middle"
-          fill="#ffffff"
-          font-family="Georgia, serif"
-          font-weight="bold"
-          font-size="54"
-        >₿</text>
+      <!-- Solana -->
+      <g transform="translate(835 778)">
+        <g class="icon-counter" filter="url(#shadow)">
+          <circle cx="50" cy="50" r="49" fill="#0b0b0b" stroke="#ffffff" stroke-width="4" />
+          <g transform="translate(18 21)">
+            <path d="M10 0 H62 L50 12 H0 Z" fill="#9945ff" />
+            <path d="M0 22 H52 L64 34 H12 Z" fill="#14f195" />
+            <path d="M10 44 H62 L50 56 H0 Z" fill="#00ffa3" />
+          </g>
+        </g>
       </g>
 
-      <!-- ETHEREUM: esquerda inferior -->
-      <g transform="translate(155 610)">
-        <circle cx="50" cy="50" r="47" fill="#627eea" stroke="#ffffff" stroke-width="4" />
-        <g transform="translate(50 50)">
-          <path d="M0 -31 L-20 0 L0 -10 L20 0 Z" fill="#ffffff" />
-          <path d="M0 31 L-20 5 L0 15 L20 5 Z" fill="#d7ddff" />
+      <!-- C++ -->
+      <g transform="translate(290 758)">
+        <g class="icon-counter" filter="url(#shadow)">
+          <circle cx="50" cy="50" r="49" fill="#00599c" stroke="#ffffff" stroke-width="4" />
+          <text
+            x="50"
+            y="60"
+            text-anchor="middle"
+            fill="#ffffff"
+            font-family="Arial Black, Arial, sans-serif"
+            font-size="25"
+          >C++</text>
         </g>
       </g>
     </g>
 
-    <!-- Aro preto do logo -->
-    <g filter="url(#shadow)">
-      <path
-        d="
-          M 640 136
-          A 394 394 0 1 1 246 530
-          A 394 394 0 0 1 640 136
-          Z
-          M 640 220
-          A 310 310 0 1 0 950 530
-          A 310 310 0 0 0 640 220
-          Z
-        "
-        fill="url(#ring)"
-        stroke="#0a0a0a"
-        stroke-width="10"
-        fill-rule="evenodd"
-      />
+    <!-- ÓRBITA 2: Next.js, Bitcoin e Ethereum -->
+    <g class="counter-orbit">
+      <!-- Next.js -->
+      <g transform="translate(250 288)">
+        <g class="icon-counter-fast" filter="url(#shadow)">
+          <circle cx="50" cy="50" r="49" fill="#ffffff" stroke="#111111" stroke-width="5" />
+          <text
+            x="50"
+            y="58"
+            text-anchor="middle"
+            fill="#000000"
+            font-family="Arial Black, Arial, sans-serif"
+            font-size="19"
+          >NEXT</text>
+        </g>
+      </g>
 
-      <path
-        d="M 335 533 A 308 308 0 0 1 842 305"
-        fill="none"
-        stroke="#747474"
-        stroke-width="12"
-        opacity="0.30"
-        stroke-linecap="round"
-      />
+      <!-- Bitcoin -->
+      <g transform="translate(974 670)">
+        <g class="icon-counter-fast" filter="url(#shadow)">
+          <circle cx="50" cy="50" r="49" fill="#f7931a" stroke="#ffffff" stroke-width="4" />
+          <text
+            x="50"
+            y="64"
+            text-anchor="middle"
+            fill="#ffffff"
+            font-family="Georgia, serif"
+            font-weight="bold"
+            font-size="56"
+          >₿</text>
+        </g>
+      </g>
+
+      <!-- Ethereum -->
+      <g transform="translate(153 610)">
+        <g class="icon-counter-fast" filter="url(#shadow)">
+          <circle cx="50" cy="50" r="49" fill="#627eea" stroke="#ffffff" stroke-width="4" />
+          <g transform="translate(50 50)">
+            <path d="M0 -32 L-21 0 L0 -10 L21 0 Z" fill="#ffffff" />
+            <path d="M0 32 L-21 6 L0 16 L21 6 Z" fill="#dce2ff" />
+          </g>
+        </g>
+      </g>
     </g>
 
-    <!-- Barra atrás da letra -->
-    <path d="M 335 353 H 810 L 862 404 H 389 Z" fill="#070707" filter="url(#soft-shadow)" />
-
-    <!-- Letra Z -->
-    <g class="z-pulse" filter="url(#soft-shadow)">
-      <!-- profundidade -->
+    <!-- Logo central Z -->
+    <g class="z-pulse" filter="url(#shadow)">
+      <!-- Sombra da letra -->
       <path
         d="
-          M 326 374 H 752 L 610 532 L 420 750 H 889 V 815
-          H 352 L 565 566 L 716 420 H 326 Z
+          M 406 366
+          H 805
+          L 670 520
+          L 494 716
+          H 868
+          V 778
+          H 426
+          L 620 550
+          L 762 428
+          H 406
+          Z
         "
         fill="url(#z-depth)"
-        stroke="#777"
-        stroke-width="6"
+        stroke="#777777"
+        stroke-width="7"
         transform="translate(0 30)"
       />
 
-      <!-- face -->
+      <!-- Face da letra -->
       <path
         d="
-          M 326 354 H 752 L 610 512 L 420 730 H 889 V 790
-          H 352 L 565 546 L 716 400 H 326 Z
+          M 406 342
+          H 805
+          L 670 496
+          L 494 692
+          H 868
+          V 754
+          H 426
+          L 620 526
+          L 762 404
+          H 406
+          Z
         "
         fill="url(#z-face)"
-        stroke="#dedede"
-        stroke-width="7"
+        stroke="#d8d8d8"
+        stroke-width="8"
         stroke-linejoin="round"
       />
 
-      <path d="M 348 375 H 704" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity="0.82" />
+      <!-- Luz superior -->
+      <path
+        d="M 430 365 H 751"
+        stroke="#ffffff"
+        stroke-width="11"
+        stroke-linecap="round"
+        opacity="0.85"
+      />
     </g>
 
     <!-- Esfera central -->
-    <g class="float">
+    <g class="orb-float">
       <circle
-        class="orb-pulse"
-        cx="545"
-        cy="561"
-        r="72"
+        class="orb-glow"
+        cx="593"
+        cy="540"
+        r="76"
         fill="#ffffff"
         filter="url(#glow)"
       />
-      <circle cx="545" cy="561" r="50" fill="#080808" filter="url(#soft-shadow)" />
-      <circle cx="536" cy="549" r="39" fill="url(#orb)" />
-      <ellipse cx="524" cy="532" rx="14" ry="10" fill="#ffffff" opacity="0.28" />
+      <circle
+        cx="593"
+        cy="540"
+        r="52"
+        fill="#070707"
+        filter="url(#soft-shadow)"
+      />
+      <circle cx="583" cy="527" r="40" fill="url(#orb)" />
+      <ellipse
+        cx="570"
+        cy="510"
+        rx="15"
+        ry="10"
+        fill="#ffffff"
+        opacity="0.28"
+      />
     </g>
 
-    <!-- Base -->
+    <!-- Base do Z -->
     <g filter="url(#shadow)">
       <path
         d="
-          M 351 830 H 892 Q 906 830 912 845 L 950 923
-          Q 957 944 938 951 H 332 Q 311 945 320 923
-          L 338 848 Q 341 830 351 830 Z
+          M 440 791
+          H 832
+          Q 846 791 852 808
+          L 882 885
+          Q 890 907 871 914
+          H 405
+          Q 386 908 394 886
+          L 420 810
+          Q 426 791 440 791
+          Z
         "
-        fill="#050505"
-        transform="translate(0 23)"
+        fill="#040404"
+        transform="translate(0 22)"
       />
 
       <path
         d="
-          M 351 813 H 892 Q 906 813 912 828 L 950 906
-          Q 957 927 938 934 H 332 Q 311 928 320 906
-          L 338 831 Q 341 813 351 813 Z
+          M 440 774
+          H 832
+          Q 846 774 852 791
+          L 882 868
+          Q 890 890 871 897
+          H 405
+          Q 386 891 394 869
+          L 420 793
+          Q 426 774 440 774
+          Z
         "
         fill="url(#base)"
         stroke="#111111"
         stroke-width="8"
       />
 
-      <path d="M 348 830 H 899" stroke="#6b6b6b" stroke-width="5" opacity="0.55" stroke-linecap="round" />
+      <path
+        d="M 431 792 H 850"
+        stroke="#747474"
+        stroke-width="5"
+        opacity="0.52"
+        stroke-linecap="round"
+      />
     </g>
 
-    <!-- Texto discreto de identificação -->
-    <g opacity="0.86">
-      <rect x="385" y="990" width="510" height="38" rx="19" fill="#111111" />
+    <!-- Texto inferior -->
+    <g opacity="0.92">
+      <rect x="315" y="971" width="650" height="42" rx="21" fill="#101010" />
       <text
         x="640"
-        y="1016"
+        y="999"
         text-anchor="middle"
         fill="#ffffff"
         font-family="Courier New, monospace"
-        font-weight="bold"
         font-size="17"
-        letter-spacing="2"
-      >RUST • C++ • TYPESCRIPT • NEXT.JS • WEB3</text>
+        font-weight="bold"
+        letter-spacing="1.6"
+      >RUST • C++ • TYPESCRIPT • NEXT.JS • SOLANA • BTC • ETH</text>
     </g>
   </g>
 </svg>
