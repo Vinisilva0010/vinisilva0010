@@ -5,11 +5,11 @@
   <br/>
 
   <h1>Vinicius da Silva Pontual</h1>
-  <h3>AI Agent Engineer — Rust & Solana | Backend Lead | Founder @ Zanvexis</h3>
+  <h3>AI Agent Engineer — Rust & Solana | Founder @ Zanvexis</h3>
 
   <br/>
 
-  <p>I build AI agents and the secure backends they run on: agent orchestration with spending limits and human approval, security proxies for LLM agents, and Solana programs.</p>
+  <p>I build AI agents and the secure backends they run on: agent orchestration with spending limits and human approval, security proxies for LLM agents. I also work deep in blockchain and crypto: Solana programs in Rust/Anchor, DeFi integrations, and research tools that show what on-chain assets really are — from flash-loan arbitrage to vaults routing capital into Brazilian structured credit.</p>
 
   <br/>
 
