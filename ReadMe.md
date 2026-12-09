@@ -4,16 +4,16 @@
   <br/>
   <br/>
 
-  <h1>Vinicius Pontual</h1>
-  <h3>Arquiteto de Software & Founder</h3>
+  <h1>Vinicius da Silva Pontual</h1>
+  <h3>AI Agent Engineer — Rust & Solana | Backend Lead | Founder @ Zanvexis</h3>
 
   <br/>
 
- 
+  <p>I build AI agents and the secure backends they run on: agent orchestration with spending limits and human approval, security proxies for LLM agents, and Solana programs. Currently Backend Lead designing a non-custodial trust layer for AI agents trading on Hyperliquid (design-before-code, adversarial review, EIP-712 signing).</p>
 
   <br/>
 
-  <a href="https://vinicius.zanvexis.com/">
+  <a href="https://viniciuspontual.zanvexis.com/en">
     <img src="https://img.shields.io/badge/Portfólio-Visitar-0052CC?style=flat-square" alt="Portfolio" />
   </a>
   <a href="https://www.zanvexis.com">
@@ -23,18 +23,13 @@
 
 <hr/>
 
-### Stack Principal & Especializações
+### What I'm working on
 
-<div align="center">
-
-
-
-
-
-
-</div>
-
-
+- **[Agent Orchestrator](https://github.com/Vinisilva0010/Agent-orchestration.)** — Rust workspace for human-supervised AI agents: spending limits, human approval for irreversible tools, hash-chained audit log.
+- **[trend-pullback](https://github.com/Vinisilva0010/trend-pullback)** — quant research and alerts for trend pullbacks on Solana; backtested, paper trading, Telegram alerts. Includes the Long-Tail Pullback Radar (CoinGecko × Superteam hackathon). Live: https://trend-pullback.vercel.app/longtail
+- **[review-harness](https://github.com/Vinisilva0010/review-harness)** — automated PR review in 5 fixed steps; the AI step reports only and never approves.
+- **[Parity](https://github.com/Vinisilva0010/parity)** — what tokenized US equities on Solana really are: freeze powers, exit costs, custody risks, measured on mainnet (30 of 32 tracked equities can be frozen by their issuer). Live: https://parity.zanvexis.com
+- **[STRATA Protocol](https://github.com/Vinisilva0010/frenzy-protocol)** — Solana vault routing onchain capital into Brazilian structured credit (FIDC-style tranches). Live: https://strata.zanvexis.com
 
 ### Arsenal Técnico
 
@@ -45,7 +40,7 @@
 <hr/>
 
 <div align="center">
-  <a href="https://www.linkedin.com/in/SEU-LINKEDIN">
+  <a href="https://www.linkedin.com/in/vinicius-pontual-dev">
     <img src="https://img.shields.io/badge/LinkedIn-Conectar-0077B5?style=flat-square" alt="LinkedIn" />
   </a>
 </div>
