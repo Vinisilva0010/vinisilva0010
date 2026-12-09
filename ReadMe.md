@@ -9,7 +9,7 @@
 
   <br/>
 
-  <p>I build AI agents and the secure backends they run on: agent orchestration with spending limits and human approval, security proxies for LLM agents, and Solana programs. Currently Backend Lead designing a non-custodial trust layer for AI agents trading on Hyperliquid (design-before-code, adversarial review, EIP-712 signing).</p>
+  <p>I build AI agents and the secure backends they run on: agent orchestration with spending limits and human approval, security proxies for LLM agents, and Solana programs.</p>
 
   <br/>
 
